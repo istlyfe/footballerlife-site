@@ -137,7 +137,7 @@ def render_index(pages):
 
 
 def render_sitemap(pages):
-    urls = [(BASE, None), (f"{BASE}guides/", None)] + [(f"{BASE}guides/{p['slug']}.html", p["updated"]) for p in pages]
+    urls = [(BASE, None), (f"{BASE}guides/", max((p["updated"] for p in pages), default=None))] + [(f"{BASE}guides/{p['slug']}.html", p["updated"]) for p in pages]
     urls += [(f"{BASE}support.html", None), (f"{BASE}privacy.html", None)]
     rows = "\n".join(f"  <url><loc>{u}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'

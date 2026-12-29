@@ -22,7 +22,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .article { max-width: 760px; margin: 0 auto; padding: 40px 16px 24px; }
 .crumbs { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 .crumbs a { color: var(--muted); }
-.article h1 { font-size: clamp(40px, 8vw, 68px); margin: 14px 0 16px; }
+.article h1 { font-size: clamp(min(10vw, 40px), 8vw, 68px); overflow-wrap: anywhere; margin: 14px 0 16px; }
 .article .lede { font-size: 19px; color: var(--body); margin: 0 0 8px; }
 .article .meta { font-size: 14px; color: var(--muted); margin: 0 0 28px; }
 .article h2 { font: 900 clamp(28px, 5vw, 38px)/1.05 "Barlow Condensed", Inter, sans-serif; text-transform: uppercase; margin: 44px 0 12px; }
